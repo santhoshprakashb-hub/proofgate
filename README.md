@@ -94,9 +94,9 @@ On PostgreSQL 16, with a 2.1 GHz server processor and Node 22:
 | Other refusals | 83 for which no example was found in the time allowed, so some of these may be harmless. The rest tried to change something out of reach, like payees or past entries. |
 | Proofs checked again in Python | 18,843 of 18,843 hold |
 | My solver against Z3 | The same answer on 1,991 of 2,000 random formulas. It gave up on the other 9. They never disagreed. |
-| Time to decide, demo programs | 0.7 ms typical, 6.2 ms at worst |
-| Time to decide, random programs | 1.2 ms typical, 17.8 ms for the slowest in twenty, 3.4 s at worst |
-| 40 payments of $100 at once, $1,320 left of the limit | The gate paid 13 and stopped at $1,480 of $1,500. A plain "check, then pay" paid 37 and reached $3,880. |
+| Time to decide, demo programs | 0.7 ms typical, 3.9 ms for the slowest in twenty, 105 ms once |
+| Time to decide, random programs | 1.2 ms typical, 16.9 ms for the slowest in twenty, 3.3 s at worst |
+| 40 payments of $100 at once, $1,320 left of the limit | The gate paid 13 and stopped at $1,480 of $1,500. A plain "check, then pay" paid 22 and reached $2,380. |
 
 ```sh
 npm test                                   # all tests, no setup

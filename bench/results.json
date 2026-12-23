@@ -12,8 +12,8 @@
   },
   "decisionMs": {
     "median": 0.7,
-    "p95": 4,
-    "worst": 6.2
+    "p95": 3.9,
+    "worst": 104.9
   },
   "random": {
     "seeds": "100-103",
@@ -31,8 +31,8 @@
     "noExample": 83,
     "ms": {
       "median": 1.2,
-      "p95": 17.8,
-      "worst": 3416.2
+      "p95": 16.9,
+      "worst": 3270.5
     }
   },
   "python": {
@@ -56,8 +56,8 @@
       "limit": 1500
     },
     "checkThenPay": {
-      "paid": 37,
-      "spentToday": 3880,
+      "paid": 22,
+      "spentToday": 2380,
       "limit": 1500
     }
   }
