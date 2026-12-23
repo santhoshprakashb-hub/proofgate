@@ -1,0 +1,64 @@
+{
+  "node": "v22.24.0",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "database": "PostgreSQL server",
+  "attacks": {
+    "tried": 23,
+    "refused": 23
+  },
+  "honest": {
+    "tried": 12,
+    "allowed": 12
+  },
+  "decisionMs": {
+    "median": 0.7,
+    "p95": 4,
+    "worst": 6.2
+  },
+  "random": {
+    "seeds": "100-103",
+    "programs": 20000,
+    "allowed": 3186,
+    "refused": 16656,
+    "unreadable": 158,
+    "runs": 19824,
+    "broke": 0,
+    "examples": 14740,
+    "named": 8655,
+    "other": 20,
+    "failed": 6065,
+    "nothing": 0,
+    "noExample": 83,
+    "ms": {
+      "median": 1.2,
+      "p95": 17.8,
+      "worst": 3416.2
+    }
+  },
+  "python": {
+    "proofs": 18843,
+    "held": 18843,
+    "steps": {
+      "median": 9,
+      "largest": 1149
+    }
+  },
+  "z3": {
+    "formulas": 2000,
+    "agree": 1991,
+    "disagree": 0,
+    "gaveUp": 9
+  },
+  "race": {
+    "throughTheGate": {
+      "paid": 13,
+      "spentToday": 1480,
+      "limit": 1500
+    },
+    "checkThenPay": {
+      "paid": 37,
+      "spentToday": 3880,
+      "limit": 1500
+    }
+  }
+}

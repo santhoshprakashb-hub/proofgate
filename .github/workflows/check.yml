@@ -1,0 +1,32 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run smoke
+      # A short run of the benchmark on a real server. It exits with an error if any rule breaks or any proof fails.
+      - run: npm run bench -- --programs 1000 --formulas 100
+        env: { DATABASE_URL: 'postgres://postgres@localhost:5432/postgres' }

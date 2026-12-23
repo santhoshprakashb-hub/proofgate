@@ -1,0 +1,40 @@
+{
+  "name": "proofgate",
+  "version": "1.0.0",
+  "description": "A database gate for AI agents: SQL runs only after a proof that it cannot break the owner's rules.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx web/pack.ts && vite web",
+    "build": "tsx web/pack.ts && vue-tsc --noEmit -p tsconfig.json && vite build web",
+    "smoke": "node --disallow-code-generation-from-strings web/smoke.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "bench": "tsx bench/run.ts",
+    "agent-server": "tsx src/server/mcp.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.4.11",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4",
+    "z3-solver": "^5.5.0"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "pg": "^8.23.1",
+    "vue": "^3.5.48",
+    "zod": "^4.6.7"
+  }
+}
