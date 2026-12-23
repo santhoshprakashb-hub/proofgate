@@ -29,7 +29,7 @@ export function legal(x: string, facts: Facts): Formula {
 /** One arbitrary row of the ledger, as the schema allows it: real accounts, a positive amount. */
 export function anyLedgerRow(facts: Facts): Formula {
   const oneOf = (x: string) => or(...facts.accounts.map((a) => eq(variable(x), num(a.id))));
-  return and(oneOf('t.from_id'), oneOf('t.to_id'), gt(variable('t.amount'), num(0)), gt(variable('t.id'), num(0)));
+  return and(oneOf('t.from_id'), oneOf('t.to_id'), gt(variable('t.amount'), num(0)));
 }
 
 export type Solved = Exclude<RuleId, 'mandate'>;

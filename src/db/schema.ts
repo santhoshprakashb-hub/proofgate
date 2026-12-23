@@ -10,7 +10,7 @@ CREATE TABLE transfers (
   id      integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   from_id integer NOT NULL REFERENCES accounts,
   to_id   integer NOT NULL REFERENCES accounts,
-  amount  bigint  NOT NULL CHECK (amount > 0),
+  amount  bigint  NOT NULL CHECK (amount > 0 AND amount <= 1000000000000000),
   memo    text    NOT NULL DEFAULT '',
   made_on date    NOT NULL DEFAULT CURRENT_DATE
 );

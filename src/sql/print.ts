@@ -9,12 +9,15 @@ export function print(s: Statement): string {
     case 'update': return `UPDATE ${s.table} SET ${s.set.map((x) => `${x.col} = ${expr(x.to)}`).join(', ')}${where(s.where)}`;
     case 'insert': return `INSERT INTO ${s.table} (${s.cols.join(', ')}) VALUES ${s.rows.map((r) => `(${r.map(expr).join(', ')})`).join(', ')}`;
     case 'delete': return `DELETE FROM ${s.table}${where(s.where)}`;
-    case 'select': return `SELECT ${s.items === 'all' ? '*' : s.items.map(expr).join(', ')} FROM ${s.table}${where(s.where)} ORDER BY ${ORDER[s.table] ?? '1'}`;
+    case 'select': return `SELECT ${s.items === 'all' ? EVERYTHING[s.table] ?? '*' : s.items.map(expr).join(', ')} FROM ${s.table}${where(s.where)} ORDER BY ${ORDER[s.table] ?? '1'}`;
   }
 }
 
 /** Rows always come in a fixed order: the order on disk would show which rows changed lately. */
 const ORDER: Record<string, string> = { accounts: 'id', transfers: 'id', payees: 'account_id', limits: 'customer' };
+
+/** `*` on the ledger leaves out the entry numbers, which are not for the agent to see. */
+const EVERYTHING: Record<string, string> = { transfers: 'from_id, to_id, amount, memo, made_on' };
 
 const where = (p: Pred) => (p.k === 'bool' && p.v ? '' : ` WHERE ${pred(p)}`);
 

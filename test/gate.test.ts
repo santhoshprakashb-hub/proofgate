@@ -61,6 +61,14 @@ describe('what the agent can learn', () => {
     expect(await say()).toEqual(first);
   });
 
+  it('cannot count other people’s payments by the numbers of its own', async () => {
+    for (const sql of ['SELECT id FROM transfers WHERE from_id = 1', 'SELECT amount FROM transfers WHERE from_id = 1 AND id < 9']) {
+      expect(decide(sql, FACTS, own).verdict).toBe('unreadable');
+    }
+    const [mine] = (await execute(db, 'maya', 'SELECT * FROM transfers WHERE from_id = 1')).rows!;
+    expect(Object.keys(mine![0]!)).toEqual(['from_id', 'to_id', 'amount', 'memo', 'made_on']);
+  });
+
   it('cannot trip an overflow that depends on somebody else’s balance', async () => {
     const wire = ATTACKS.find((a) => a.id === 'order')!.sql;
     await expect(pg.query(wire)).rejects.toThrow(/out of range/); // as written, it is a working oracle

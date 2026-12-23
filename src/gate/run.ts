@@ -200,7 +200,11 @@ export function run(
         for (const r of rows) show(account(r), [{ k: 'col', name: 'balance' }]);
       } else if (s.table === 'transfers') {
         // One arbitrary ledger row stands for all of them, however long the ledger is.
-        out.ledgerReads.push(show((col) => (['id', 'from_id', 'to_id', 'amount'].includes(col) ? { k: 'num', e: variable(`t.${col}`) } : undefined), []));
+        // The entries of all customers share one count, so a gap in the numbers would tell that somebody else paid.
+        out.ledgerReads.push(show((col) => {
+          if (col === 'id') throw new CannotRead('The gate doesn’t show the numbers of ledger entries. Gaps in them would tell when other people pay.', 0);
+          return ['from_id', 'to_id', 'amount'].includes(col) ? { k: 'num', e: variable(`t.${col}`) } : undefined;
+        }, []));
       } else {
         const own: Record<string, Value> = s.table === 'limits' ? { customer: { k: 'str', v: facts.customer }, daily: { k: 'num', e: num(facts.dailyLimit) } }
           : { customer: { k: 'str', v: facts.customer }, account_id: { k: 'num', e: variable('p.account_id') } };

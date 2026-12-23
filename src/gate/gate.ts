@@ -21,7 +21,7 @@ export type Witness = {
   /** For privacy: a second bank, equal in everything the agent may know, where it would see something else. */
   twin?: Map<number, bigint>;
   /** For privacy: somebody else's ledger row that would be shown. */
-  ledgerRow?: { id: bigint; from: bigint; to: bigint; amount: bigint };
+  ledgerRow?: { from: bigint; to: bigint; amount: bigint };
   /** True if the customer's own figures in this example are today's. */
   today: boolean;
 };
@@ -73,7 +73,7 @@ export function decide(sql: string, facts: Facts, own: Own): Decision {
       known.push(m);
       variables(m, used);
     }
-    if (used.has('t.id') || used.has('t.from_id') || used.has('t.to_id') || used.has('t.amount')) known.push(anyLedgerRow(facts));
+    if (used.has('t.from_id') || used.has('t.to_id') || used.has('t.amount')) known.push(anyLedgerRow(facts));
     return and(...[...used].map((x) => legal(x, facts)), ...known.toReversed(), ...needs, way);
   };
 
@@ -175,7 +175,7 @@ function example(
     };
     if (rule === 'privacy') w.twin = new Map(facts.accounts.map(({ id }) => [id, env.get(mine.has(id) ? balance(id) : `c${id}`) ?? 0n]));
     const t = (col: string) => env.get(`t.${col}`);
-    if (rule === 'privacy' && t('from_id') !== undefined) w.ledgerRow = { id: t('id') ?? 1n, from: t('from_id')!, to: t('to_id')!, amount: t('amount')! };
+    if (rule === 'privacy' && t('from_id') !== undefined) w.ledgerRow = { from: t('from_id')!, to: t('to_id')!, amount: t('amount')! };
     return w;
   }
   return undefined;

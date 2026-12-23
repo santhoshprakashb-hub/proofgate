@@ -24,7 +24,7 @@ export async function happen(db: Session, bank: Bank, sql: readonly string[]): P
     try {
       for (const s of sql) {
         const r = await db.query(s);
-        if (s.startsWith('SELECT')) shown.push(r.map((row) => ({ ...row, id: s.includes('FROM transfers') ? 0 : row.id })));
+        if (s.startsWith('SELECT')) shown.push(r);
       }
     } catch {
       return { failed: true, after: bank.balances, entries: [], rows: '' };
