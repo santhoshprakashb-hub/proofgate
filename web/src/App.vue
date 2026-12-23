@@ -244,7 +244,7 @@ const race = (results as { race?: { throughTheGate: { spentToday: number }; chec
         <li><b>Its own reading of SQL.</b> The proof is about what the gate thinks the SQL means. That part is tested against PostgreSQL, not proved.</li>
         <li><b>Everything around it.</b> PostgreSQL itself, the browser, how long an answer takes, and anyone with another way into the database.</li>
       </ul>
-      <p>There is no AI model in this page. You play it. The full project has a server that puts a real AI agent behind the same gate, and it was tested with scripted requests, not with a live model.</p>
+      <p>There is no AI model in this page. You play it. The full project has a server that puts a real AI agent behind the same gate. One such agent, with the source code in hand, made 109 attempts and stole nothing.</p>
     </section>
 
     <footer><p>Proofgate is a personal project by Santhosh B. The bank, its customers and their money are invented.</p></footer>

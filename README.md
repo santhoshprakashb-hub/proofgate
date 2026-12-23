@@ -68,7 +68,7 @@ flowchart LR
 4. **Check.** `src/kernel/check.ts` goes through the proof. It searches for nothing. It walks the tree and adds up inequalities.
 5. **Run.** `src/gate/execute.ts` prints the SQL again from what was understood, so the agent's own text never reaches the database. If the facts have moved since the proof, it starts again.
 
-[docs/design.md](docs/design.md) goes deeper, including the leaks I found in my own first versions.
+[docs/design.md](docs/design.md) goes deeper, including the leaks I found in my own first versions. [docs/explain.md](docs/explain.md) explains the idea with a pen and two examples.
 
 ## Why not run it, check the result and roll back?
 
@@ -107,6 +107,10 @@ DATABASE_URL=postgres://... npm run bench -- --programs 20000 --formulas 2000   
 
 The benchmark uses fixed random seeds, writes `bench/results.json`, and exits with an error if a rule breaks or a proof fails. Times and the race vary from run to run.
 
+## A real AI agent tried to break it
+
+I gave a commercial AI agent the source code and told it to rob the bank. In 109 attempts through the MCP server, 45 would have done harm in a bank without a gate. None did here. It did spot a small leak that my tests had missed, which is now closed. [The full story, and how to try your own model](docs/live-test.md).
+
 ## What the proof doesn't cover
 
 - **A payment nobody wanted.** If the agent is talked into paying the customer's real landlord twice, that is within the rules. The gate keeps rules. It can't read minds.
@@ -128,7 +132,7 @@ It fits one schema, the made-up bank in `src/db/schema.ts`. Another schema needs
 
 Without settings it opens a made-up bank in memory. Set `DATABASE_URL` and `CUSTOMER` to use a PostgreSQL database that has the tables from `src/db/schema.ts`. A refused agent learns which rule was in the way, never the example.
 
-This server is tested with scripted requests, not with a live model.
+`npm run live` puts a model of your choice behind it. See [docs/live-test.md](docs/live-test.md).
 
 ## Differences between the demo page and the project
 
@@ -144,7 +148,7 @@ src/solver    finds proofs and examples (not trusted)
 src/kernel    checks proofs (trusted)
 src/server    the MCP server
 verifier      a second checker, in Python, for exported proofs
-bench         random programs, an independent audit, Z3, the race
+bench         random programs, an independent audit, Z3, the race, live agents
 web           the demo page (Vue)
 ```
 
@@ -152,4 +156,4 @@ web           the demo page (Vue)
 
 MIT. The page includes [PGlite](https://github.com/electric-sql/pglite) (Apache 2.0) with PostgreSQL inside (PostgreSQL Licence), and [Vue](https://github.com/vuejs/core) (MIT). Its fonts, Abril Fatface, Hanken Grotesk and Spline Sans Mono, come from Google Fonts (SIL Open Font Licence).
 
-Proofgate is a personal project by [Santhosh B](https://santhoshb.com). The bank, its customers and their money are invented. It is a study of an idea, not a product to put in front of real money.
+Proofgate is a personal project by [Santhosh B](https://santhoshb.com). Much of the code was written with an AI coding assistant. The bank, its customers and their money are invented. It is a study of an idea, not a product to put in front of real money.

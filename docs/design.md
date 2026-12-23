@@ -43,6 +43,8 @@ Privacy was the hard part. Each of these worked against an earlier version, and 
 - **32-bit sums.** PostgreSQL adds small numbers in 32 bits, and the gate reasons about whole numbers. The printed SQL now casts to 64 bits.
 - **Row order.** Without `ORDER BY`, PostgreSQL may return rows in the order they were last written, which can depend on what other people did. The gate always adds an order.
 
+- **Entry numbers.** All customers share one sequence of ledger entries, so gaps in your own numbers show when other people pay. A live AI agent found this one, see [live-test.md](live-test.md). The gate no longer shows the numbers.
+
 ## A gap that the long benchmark found
 
 A few thousand random programs passed cleanly. Twenty thousand crashed the benchmark. After dropping conditions, the gate used to prove everything once more to collect the final proofs, and that last round could run out of budget. The program had been proved a moment before, but its list of proofs had a hole in it. A type cast had hidden the case. Now the gate keeps the proofs that justified dropping a condition, and there is a test for it.
