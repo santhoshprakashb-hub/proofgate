@@ -10,17 +10,16 @@ let got = 0;
 const here: string = import.meta.url; // on its own line, or Vite takes the address below for one of its own files
 
 async function load(name: string): Promise<Uint8Array<ArrayBuffer>> {
-  const r = await fetch(new URL(`../postgres/${name}.txt`, here));
+  const r = await fetch(new URL(`../postgres/${name}`, here));
   if (!r.ok || !r.body) throw new Error(`${r.status} for ${name}`);
-  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
-  let text = '';
+  const parts: Uint8Array<ArrayBuffer>[] = [];
+  const reader = r.body.getReader();
   for (let next = await reader.read(); !next.done; next = await reader.read()) {
-    text += next.value;
+    parts.push(next.value);
     got += next.value.length;
     say({ kind: 'loading', share: Math.min(0.9, (got / TOTAL) * 0.9) });
   }
-  const zipped = Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-  return new Uint8Array(await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
 }
 
 const banks = (async () => {
